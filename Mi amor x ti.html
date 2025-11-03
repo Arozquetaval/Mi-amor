@@ -1,0 +1,348 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>5 meses - Para ti</title>
+  <style>
+    :root{
+      --soft-red: rgba(220,20,60,0.12);
+      --accent: rgba(220,20,60,0.95);
+      --card-bg: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.12);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, rgba(255,240,240,0.6), var(--soft-red));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      box-sizing:border-box;
+    }
+    .container{
+      width:100%;
+      max-width:920px;
+      background:var(--card-bg);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      overflow:hidden;
+      position:relative;
+      padding:24px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    header h1{
+      margin:0;
+      font-size:26px;
+      color:var(--accent);
+      letter-spacing:0.3px;
+    }
+    .top-right{
+      margin-left:auto;
+      font-size:14px;
+      color:#777;
+    }
+    .main{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      align-items:center;
+    }
+    .photo-card{
+      background:var(--glass);
+      padding:12px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:320px;
+    }
+    .photo-card img{
+      max-width:100%;
+      height:auto;
+      border-radius:10px;
+      object-fit:cover;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+    .text-card{
+      padding:18px;
+      border-radius:12px;
+      min-height:320px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:14px;
+    }
+    .quote{
+      font-size:18px;
+      color:#333;
+      background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+      padding:14px;
+      border-radius:10px;
+      line-height:1.45;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:10px;
+    }
+    .btn{
+      border:none;
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 12px rgba(220,20,60,0.18);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid rgba(220,20,60,0.15);
+      box-shadow:none;
+    }
+    footer{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .final{
+      text-align:center;
+      font-size:28px;
+      color:var(--accent);
+      font-weight:700;
+      padding:18px;
+      border-radius:12px;
+      display:none;
+    }
+
+    /* Floating hearts */
+    .hearts{
+      pointer-events:none;
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      width:30px;
+      height:30px;
+      transform:translateY(0) scale(1);
+      opacity:0.85;
+      background:linear-gradient(180deg, rgba(220,20,60,0.95), rgba(200,16,48,0.9));
+      clip-path: path('M0.5 17.5 C0.5 8 12 0 15 0 C18 0 29.5 8 29.5 17.5 C29.5 25 15 30 15 30 C15 30 0.5 25 0.5 17.5 Z');
+      border-radius:6px;
+      transform-origin:center bottom;
+      animation: floatUp linear infinite;
+      filter:drop-shadow(0 6px 8px rgba(180,20,40,0.12));
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(110% ) scale(0.7); opacity:0 }
+      10%{ opacity:0.9 }
+      100%{ transform: translateY(-20%) scale(1.05); opacity:0 }
+    }
+
+    /* Responsive */
+    @media (max-width:700px){
+      .main{ grid-template-columns: 1fr; }
+    }
+
+    .nav-dots{ display:flex; gap:8px; align-items:center;}
+    .dot{ width:10px; height:10px; border-radius:50%; background:rgba(0,0,0,0.12); }
+    .dot.active{ background:var(--accent); transform:scale(1.1); }
+
+    .big-last{
+      font-size:44px;
+      color:var(--accent);
+      font-weight:900;
+      text-align:center;
+      padding:30px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="hearts" id="hearts"></div>
+
+    <header>
+      <h1>5 meses juntas 💖</h1>
+      <div class="top-right">Gracias por tanto</div>
+    </header>
+
+    <div class="main" style="position:relative; z-index:1;">
+      <div class="photo-card">
+        <img id="heroImage" src="WhatsApp Image 2025-11-02 at 1.33.19 PM.jpeg" alt="Foto">
+      </div>
+
+      <div class="text-card">
+        <div class="quote" id="quoteText">
+          "Eres mi lugar seguro cuando me siento mal, y eres ese motivo por el cual quiero ser mejor persona."
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="prevBtn">Anterior</button>
+          <button class="btn" id="nextBtn">Siguiente</button>
+          <button class="btn secondary" id="playBtn">▶️ Reproducir canción</button>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <div id="indexLabel">1 / 11</div>
+            <div class="nav-dots" id="dots"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px; font-size:13px; color:#666;">
+          Mientras navegas, la música seguirá sonando. Usa el botón ▶️ para reproducirla o pausar.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div style="font-size:14px; color:#555;">Con todo mi amor, tu chica.</div>
+      <div>
+        <button class="btn secondary" id="resetBtn">Volver al inicio</button>
+      </div>
+    </footer>
+
+    <div class="final" id="finalBox">
+      <div class="big-last">¿Puedo seguir siendo tu novia?</div>
+    </div>
+
+    <!-- Audio: el archivo MP3 debe estar en la misma carpeta que este HTML -->
+    <audio id="song" src="HUMBE - Himno (Cover Audio) [XDhxxRJDqek].mp3" preload="none"></audio>
+  </div>
+
+  <script>
+    // Messages: include the user's lines plus 5 more heartfelt lines.
+    const messages = [
+      "Eres mi lugar seguro cuando me siento mal, y eres ese motivo por el cual quiero ser mejor persona.",
+      "No quiero perder a la mujer de mi vida, y menos por errores que puedo corregir antes de que sea demasiado tarde.",
+      "Necesito de ti porque tu eres la razon por la cual le quiero echar ganas a todo.",
+      "Quiero cuidar a tu niña interior, quiero que se sienta comoda a mi lado y segura de que no le pasara nada, que la defendere de todo.",
+      "Quiero recuperarte.",
+      "Quiero recuperar tu corazon y hacerte tan feliz.",
+      // 5 new ones:
+      "Cada día a tu lado me enseña a amar con más ternura; contigo todo tiene sentido.",
+      "Prometo escuchar más, abrazarte más y ser el refugio que mereces cada vez que lo necesites.",
+      "Tu risa es mi paisaje favorito; haré todo lo posible para no perderla jamás.",
+      "Si alguna vez dudas, tomaré tu mano y te recordaré lo valiosa que eres para mí.",
+      "Contigo aprendí que el amor también es cuidar, respetar y crecer juntas en la confianza."
+    ];
+
+    const heroImage = document.getElementById('heroImage');
+    const quoteText = document.getElementById('quoteText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playBtn = document.getElementById('playBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const finalBox = document.getElementById('finalBox');
+    const indexLabel = document.getElementById('indexLabel');
+    const dots = document.getElementById('dots');
+
+    let idx = 0;
+    const total = messages.length;
+
+    // Create nav dots
+    for(let i=0;i<total;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===0? ' active':'');
+      dots.appendChild(d);
+    }
+
+    function updateView(){
+      quoteText.textContent = messages[idx];
+      indexLabel.textContent = (idx+1) + ' / ' + total;
+      // update dots
+      Array.from(dots.children).forEach((el,i)=>{
+        el.classList.toggle('active', i===idx);
+      });
+      // show final box when last message is reached
+      if(idx === total - 1){
+        finalBox.style.display = 'block';
+      } else {
+        finalBox.style.display = 'none';
+      }
+    }
+
+    prevBtn.addEventListener('click', ()=>{
+      idx = (idx - 1 + total) % total;
+      updateView();
+    });
+    nextBtn.addEventListener('click', ()=>{
+      idx = (idx + 1) % total;
+      updateView();
+    });
+    resetBtn.addEventListener('click', ()=>{
+      idx = 0;
+      updateView();
+      // pause and reset audio
+      const song = document.getElementById('song');
+      song.pause();
+      song.currentTime = 0;
+      playBtn.textContent = '▶️ Reproducir canción';
+    });
+
+    // Audio controls
+    const song = document.getElementById('song');
+    playBtn.addEventListener('click', ()=>{
+      if(song.paused){
+        song.play();
+        playBtn.textContent = '⏸️ Pausar canción';
+      } else {
+        song.pause();
+        playBtn.textContent = '▶️ Reproducir canción';
+      }
+    });
+
+    // Ensure music continues while navigating (audio outside slide changes)
+    song.addEventListener('ended', ()=> {
+      playBtn.textContent = '▶️ Reproducir canción';
+    });
+
+    // Floating hearts generator
+    const heartsContainer = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = Math.random()*28 + 18;
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      const left = Math.random()*100;
+      h.style.left = left + '%';
+      const delay = Math.random()*-10;
+      const duration = Math.random()*8 + 6;
+      h.style.animationDuration = duration + 's';
+      h.style.animationDelay = delay + 's';
+      heartsContainer.appendChild(h);
+      // remove after animation
+      setTimeout(()=> h.remove(), (duration + Math.abs(delay) + 1) * 1000);
+    }
+    // keep spawning hearts occasionally
+    setInterval(spawnHeart, 800);
+
+    // initialize
+    updateView();
+
+    // Accessibility: allow keyboard navigation
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') nextBtn.click();
+      if(e.key === 'ArrowLeft') prevBtn.click();
+      if(e.key === ' ') { e.preventDefault(); playBtn.click(); }
+    });
+  </script>
+</body>
+</html>
